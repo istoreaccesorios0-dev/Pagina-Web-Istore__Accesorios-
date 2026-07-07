@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istore__accesorios - Tienda Oficial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            padding-bottom: 60px;
+        }
+
+        .bcv-top-banner {
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background-color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        header h1 {
+            color: #7c3aed;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #6b7280;
+            font-size: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+            padding: 0 15px;
+        }
+
+        .tab-btn {
+            background-color: white;
+            border: 2px solid #e5e7eb;
+            color: #4b5563;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn.active {
+            background-color: #7c3aed;
+            border-color: #7c3aed;
+            color: white;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .products-grid {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #f3f4f6;
+            transition: transform 0.2s;
+            display: none;
+        }
+
+        .product-card.show {
+            display: block;
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 260px;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .prod-icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+        }
+
+        .prod-tag {
+            background-color: #7c3aed;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.2);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #7c3aed;
+        }
+
+        .bcv-badge {
+            font-size: 0.8rem;
+            background-color: #f3e8ff;
+            color: #6b21a8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background-color: #7c3aed;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-to-cart-btn:active {
+            background-color: #6d28d9;
+            transform: scale(0.98);
+        }
+
+        .checkout-section {
+            max-width: 500px;
+            margin: 40px auto 20px auto;
+            padding: 0 15px;
+        }
+
+        .checkout-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #f3f4f6;
+        }
+
+        .checkout-card h2 {
+            font-size: 1.4rem;
+            color: #111827;
+            margin-bottom: 15px;
+        }
+
+        .order-summary {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            border-top: 2px dashed #e5e7eb;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #111827;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #7c3aed;
+        }
+
+        .submit-order-btn {
+            width: 100%;
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bcv-top-banner">
+        ✨ TODOS LOS PRECIOS SON A TASA BCV ✨
+    </div>
+
+    <header>
+        <h1>Istore__accesorios</h1>
+        <p>Tu tecnología merece lo mejor. Equipos de carga, combos imperdibles y accesorios premium.</p>
+    </header>
+
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="switchTab('catalogo')">Catálogo</button>
+        <button class="tab-btn" onclick="switchTab('destacados')">Combos Destacados</button>
+    </div>
+
+    <div class="products-grid">
+
+        <div class="product-card show" data-catalogo="true" data-destacados="false">
+            <div class="product-image-container">
+                <div class="prod-icon">⚡</div>
+                <div class="prod-tag">Cargador 25W</div>
+            </div>
+            <div class="product-info">
+                <div class="product-title">Cargador de 25w - Carga Rápida</div>
+                <div class="product-desc">Cubo de carga de alta velocidad, perfecto para mantener tus dispositivos listos en tiempo récord de manera segura.</div>
+                <div class="product-price-row">
+                    <span class="product-price">$10.00</span>
+                    <span class="bcv-badge">Tasa BCV</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Cargador de 25w - Carga Rápida', 10.00)">
+                    🛒 Agregar al pedido
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card show" data-catalogo="true" data-destacados="true">
+            <div class="product-image-container" style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);">
+                <div class="prod-icon">🎧⚡</div>
+                <div class="prod-tag" style="background-color: #0284c7;">Combo Pro</div>
+            </div>
+            <div class="product-info">
+                <div class="product-title">Combo Airpods Pro 2 + Cargador de 25w</div>
+                <div class="product-desc">¡El combo definitivo! Escucha tu música con la mejor fidelidad y recarga tu smartphone a máxima potencia.</div>
+                <div class="product-price-row">
+                    <span class="product-price">$25.00</span>
+                    <span class="bcv-badge">Tasa BCV</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Combo Airpods Pro 2 + Cargador de 25w', 25.00)">
+                    🛒 Agregar al pedido
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card show" data-catalogo="true" data-destacados="false">
+            <div class="product-image-container" style="background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);">
+                <div class="prod-icon">🔋</div>
+                <div class="prod-tag" style="background-color: #475569;">Battery Pack</div>
+            </div>
+            <div class="product-info">
+                <div class="product-title">Battery Pack de 10.000mAh</div>
+                <div class="product-desc">Batería portátil magnética e inalámbrica ideal para llevar a todos lados y no quedarte nunca sin carga.</div>
+                <div class="product-price-row">
+                    <span class="product-price">$26.00</span>
+                    <span class="bcv-badge">Tasa BCV</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Battery Pack de 10.000mAh', 26.00)">
+                    🛒 Agregar al pedido
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card show" data-catalogo="true" data-destacados="false">
+            <div class="product-image-container" style="background: linear-gradient(135deg, #fafafa 0%, #f4f4f5 100%);">
+                <div class="prod-icon">🎵</div>
+                <div class="prod-tag" style="background-color: #18181b;">Airpods Pro 2</div>
+            </div>
+            <div class="product-info">
+                <div class="product-title">Airpods Pro 2</div>
+                <div class="product-desc">Audio premium con cancelación de ruido de alta fidelidad, almohadillas ergonómicas y estuche de carga inteligente.</div>
+                <div class="product-price-row">
+                    <span class="product-price">$21.00</span>
+                    <span class="bcv-badge">Tasa BCV</span>
+                </div>
+                <button class="add-to-cart-btn" onclick="addToOrder('Airpods Pro 2', 21.00)">
+                    🛒 Agregar al pedido
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="checkout-section" id="checkout-area">
+        <div class="checkout-card">
+            <h2>Tu Pedido 📋</h2>
+            
+            <div class="order-summary">
+                <div id="cart-items-list">
+                    <p style="color: #9ca3af; font-size: 0.95rem; text-align: center;">No has seleccionado productos aún.</p>
+                </div>
+                <div class="summary-total">
+                    <span>Total:</span>
+                    <span id="cart-total-display">$0.00</span>
+                </div>
+            </div>
+
+            <form onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label for="client-name">Nombre Completo:</label>
+                    <input type="text" id="client-name" placeholder="Ej. Carlos Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-method">Método de Pago Preferido (Tasa BCV):</label>
+                    <select id="payment-method" required>
+                        <option value="" disabled selected>Selecciona tu Banco / Opción</option>
+                        <option value="Banco de Venezuela">Banco de Venezuela (BDV)</option>
+                        <option value="Mercantil">Mercantil</option>
+                        <option value="Banesco">Banesco</option>
+                        <option value="Bancamiga">Bancamiga</option>
+                        <option value="Banco del Tesoro">Banco del Tesoro</option>
+                        <option value="Pago Móvil (Otros Bancos)">Pago Móvil (Otros Bancos)</option>
+                        <option value="Efectivo / Divisas">Efectivo / Divisas</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-order-btn">
+                    💬 Enviar Pedido por WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Istore__accesorios. Todos los derechos reservados.</p>
+        <p style="margin-top: 5px; color: #7c3aed; font-weight: 600;">Calidad y rapidez para tus dispositivos</p>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "584241329254"; 
+        let cart = [];
+
+        function switchTab(tabName) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            if(tabName === 'catalogo') buttons[0].classList.add('active');
+            if(tabName === 'destacados') buttons[1].classList.add('active');
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (tabName === 'catalogo') {
+                    if (card.getAttribute('data-catalogo') === 'true') {
+                        card.classList.add('show');
+                    } else {
+                        card.classList.remove('show');
+                    }
+                } else if (tabName === 'destacados') {
+                    if (card.getAttribute('data-destacados') === 'true') {
+                        card.classList.add('show');
+                    } else {
+                        card.classList.remove('show');
+                    }
+                }
+            });
+        }
+
+        function addToOrder(name, price) {
+            cart = [{ name: name, price: price }];
+            updateCartUI();
+            document.getElementById('checkout-area').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function updateCartUI() {
+            const listContainer = document.getElementById('cart-items-list');
+            const totalContainer = document.getElementById('cart-total-display');
+
+            if(cart.length === 0) {
+                listContainer.innerHTML = '<p style="color: #9ca3af; text-align: center;">No has seleccionado productos aún.</p>';
+                totalContainer.innerText = '$0.00';
+                return;
+            }
+
+            listContainer.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'summary-item';
+                itemDiv.innerHTML = `
+                    <span style="font-weight: 600; color: #111827;">${item.name}</span>
+                    <span style="color: #7c3aed; font-weight: 700;">$${item.price.toFixed(2)} <small style="font-size:0.7rem; color:#6b7280;">(BCV)</small></span>
+                `;
+                listContainer.appendChild(itemDiv);
+                total += item.price;
+            });
+
+            totalContainer.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            if(cart.length === 0) {
+                alert('Por favor, selecciona al menos un producto antes de enviar.');
+                return;
+            }
+
+            const clientName = document.getElementById('client-name').value;
+            const paymentMethod = document.getElementById('payment-method').value;
+            
+            let itemText = `${cart[0].name} - $${cart[0].price.toFixed(2)} (Tasa BCV)`;
+            let totalText = `$${cart[0].price.toFixed(2)}`;
+
+            const message = `🛍️ *NUEVO PEDIDO - ISTORE__ACCESORIOS* 🛍️\n\n` +
+                            `👤 *Cliente:* ${clientName}\n` +
+                            `📦 *Producto:* ${itemText}\n` +
+                            `💰 *Total:* ${totalText} (A tasa BCV)\n` +
+                            `💳 *Método de Pago:* ${paymentMethod}\n\n` +
+                            `¡Hola! Acabo de armar mi pedido desde la página web. Quedo atento para coordinar la entrega. ✨`;
+
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Enlace HTTP universal definitivo que es forzado por el navegador a abrir WhatsApp externo
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMessage}`;
+
+            // Abre una pestaña limpia para forzar la salida del previsualizador de la app original
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.onload = function() {
+            switchTab('catalogo');
+        };
+    </script>
+</body>
+</html>
